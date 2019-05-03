@@ -1,1 +1,1 @@
-[Back to home](https://github.com/Bozar/GameList/wiki)
+[Home](Home.md) | [Latest](Latest.md) | [Game List](GameList.md) | [Design](Design/HomeDesign.md) | [Programming](Programming/HomeProgramming.md)
