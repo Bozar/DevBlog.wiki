@@ -4,7 +4,7 @@
 
 **[Game List](GameList)**
 
-**[Design](../Design/Design_Home)**
+**[Design](../Design_Home)**
 
-**[Programming](../Programming/Programming_Home)**
+**[Programming](../Programming_Home)**
 
