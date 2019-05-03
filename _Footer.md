@@ -1,1 +1,1 @@
-[Home](Home.md) | [Latest](Latest.md) | [Game List](GameList.md) | [Design](Design/HomeDesign.md) | [Programming](Programming/HomeProgramming.md)
+[Home](Home) | [Latest](Latest) | [Game List](GameList) | [Design](../Design/Design_Home) | [Programming](../Programming/Programming_Home)
