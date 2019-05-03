@@ -1,2 +1,2 @@
-[Home](Home) | [Latest](Latest) | [Game List](GameList) | [Design](../Design_Home) | [Programming](../Programming_Home)
+[Home](Home) | [Latest](Latest) | [Game List](GameList) | [Design](../wiki/Design_Home) | [Programming](../wiki/Programming_Home)
 
