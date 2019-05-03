@@ -4,7 +4,7 @@
 
 **[Game List](GameList)**
 
-**[Design](../blob/master/Design_Home)**
+**[Design](../Design_Home)**
 
 **[Programming](./blob/master/Programming/Programming_Home)**
 
