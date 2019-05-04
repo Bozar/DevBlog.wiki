@@ -6,5 +6,5 @@
 
 **[Design](../wiki/Design_Home)**
 
-**[Programming](../wiki/Programming_Home)**
+**[Programming](../wiki/Program_Home)**
 
