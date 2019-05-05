@@ -1,18 +1,4 @@
 # Latest Articles
 
-*   Article 1
-*   Article 2
-*   Article 3
-
------
-
-*   Article 1
-*   Article 2
-*   Article 3
-
------
-
-*   Article 1
-*   Article 2
-*   Article 3
+*   [A Book List for Making Your First Unity Roguelike Game](../wiki/Program_BookList)
 
