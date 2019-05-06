@@ -19,7 +19,7 @@
 
 -----
 
-Ten months ago, I knew nothing about C#. Now (2019/5), my first Unity Roguelike game, [Fungus Cave](https://github.com/Bozar/FungusCave), is almost completed. I wrote every component myself: dungeon generation, field of view, pathfinding, scheduling system, etc. My point is that it is definitely possible to start building your first game as a beginner if you keep thinking and focused on your target. It is a long and difficult journey, so I hope this book list can help you along the way.
+Ten months ago, I knew nothing about C#. Now (2019/5), my first Unity Roguelike game, [Fungus Cave](https://github.com/Bozar/FungusCave), is almost completed. I wrote every component myself: dungeon generation, field of view, pathfinding, scheduling system, etc. My point is that it is definitely possible to start building your first game as a beginner if you keep thinking and focus on your target. It is a long and difficult journey, so I hope this book list can help you along the way.
 
 `C# 7.0` is an excellent C# textbook. It explains everything step by step for beginners. Read the first three chapters carefully. They are all that you need to know at this moment. Do not worry about the advanced chapters. You can come back to this book when you need them. There are tons of Unity tutorials. Pick whatever you like. Just be sure to watch the video and read the Reddit post.
 
