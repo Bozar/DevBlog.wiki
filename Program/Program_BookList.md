@@ -29,7 +29,7 @@ Although you need a PhD in math to create Dwarf Fortress, to learn data structur
 
 I highly recommend `C# 3.0 Design Patterns` as your very first design pattern tutorial. Skim the whole book quickly to develop a rough big picture. Design patterns are grouped into three parts, which are ordered by complexity. In each part, patterns that have similar functions are put into one chapter. The first chapter contains three patterns (see next chart): Decorator pattern, Proxy pattern & Bridge pattern. Patterns that are described in detail in both books, that is, C# and Head First, are marked as light green.
 
-![IMG: Design pattern](../wiki/Image/Design_BookList/DesignPattern.png)
+![IMG: Design pattern](../wiki/Image/Program_BookList/DesignPattern.png)
 
 Each pattern is explained in five steps:
 
