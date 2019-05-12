@@ -2,7 +2,7 @@
 
 < **[Back to Programming](../wiki/Program_Home)** >
 
-I used to find the [fleeing AI](http://www.roguebasin.com/index.php?title=Dijkstra_Maps_Visualized) in Dijkstra map quite confusing. After reading this discussion on [/r/roguelikedev](https://www.reddit.com/r/roguelikedev/comments/698rcv/stuck_trying_to_make_enemies_flee_with_dijkstra/) and drawing some diagrams, I finally figured it out.
+I used to find the [fleeing AI](http://www.roguebasin.com/index.php?title=Dijkstra_Maps_Visualized) in Dijkstra map quite confusing. After reading [this discussion](https://www.reddit.com/r/roguelikedev/comments/698rcv/stuck_trying_to_make_enemies_flee_with_dijkstra/) on /r/roguelikedev and drawing some diagrams, I finally figured it out.
 
 Following explanation is based on this diagram.
 
