@@ -1,5 +1,6 @@
 # Game Programming
 
+*   [How to Handle Unity's Update() And Start() Properly](../wiki/Program_UnityUpdateStart)
 *   [A Simple Rhombus FOV Algorithm](../wiki/Program_FOVRhombus)
 
 -----
