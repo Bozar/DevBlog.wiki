@@ -2,6 +2,7 @@
 
 ## Programming
 
+*   [Fleeing Algorithm in Dijkstra Map](../wiki/Program_DijkstraFlee)
 *   [How to Handle Unity's Update() And Start() Properly](../wiki/Program_UnityUpdateStart)
 *   [A Simple Rhombus FOV Algorithm](../wiki/Program_FOVRhombus)
 
