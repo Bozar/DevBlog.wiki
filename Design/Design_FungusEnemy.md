@@ -10,7 +10,7 @@ In this article, we will start from PC's resource list, and ends with a spreadsh
 
 Table 1: Enemies on each dungeon level.
 
-![IMG: Data](../wiki/Image/PDesign_FungusEnemy/EnemyData.png)
+![IMG: Data](../wiki/Image/Design_FungusEnemy/EnemyData.png)
 
 Table 2: Enemy data.
 
