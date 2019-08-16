@@ -29,12 +29,12 @@ The only function I need from `Smooth Scroll` is scrolling horizonally. I use `V
 
 Although I am familiar with basic Git commands, I rely on [Source Tree](https://www.atlassian.com/software/sourcetree) most of the time because it has an informative GUI interface. You need to register an Atlassian account to use it. If you choose Github as the repository and have hidden your email address, see image below, rememeber to change the configuration in Git Bash.
 
-![IMAGE: Github Email](../wiki/Image/Program_SoftwarePlugin/GitEmail.png)
-
     # git config --global user.email {ID}+{username}@users.noreply.github.com
     git config --global user.email 12345+JohnDoe@users.noreply.github.com
     # Ammend previous commit if necessary.
     git commit --amend --reset-author
+
+![IMAGE: Github Email](../wiki/Image/Program_SoftwarePlugin/GitEmail.png)
 
 ## Everything, Snipaste & ScreenToGif
 
