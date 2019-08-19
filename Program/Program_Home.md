@@ -1,5 +1,6 @@
 # Game Programming
 
+*   [How To Handle Player Input In Unity](../wiki/Program_HandlePlayerInputInUnity)
 *   [How To Create An Object In Unity](../wiki/Program_CreateObjectInUnity)
 *   [Programmer's Toolbox](../wiki/Program_SoftwarePlugin)
 
