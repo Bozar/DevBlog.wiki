@@ -76,25 +76,27 @@ However, as you can imagine, the code will grow in size rather rapidly. So a bet
         // Set position.
         go.transform.position = proto.Position;
         // Add components.
-        OnAddingComponent(new AddingComponentEventArgs(go));
+        OnAddingComponent(new AddingComponentEventArgs(proto.ObjectTag, go));
  
         return go;
     }
  
     public class AddingComponentEventArgs : EventArgs
     {
-        public AddingComponentEventArgs(GameObject data)
+        public AddingComponentEventArgs(ObjectTag objectTag, GameObject data)
         {
+            ObjectTag = objectTag;
             Data = data;
         }
-        public GameObject Data { get; set; }
+        public GameObject Data { get; }
+        public ObjectTag ObjectTag { get; }
     }
 
 The class `ActorComponent` subscribes `AddingComponent`:
 
     private void ActorComponent_AddingComponent(object sender, AddingComponentEventArgs e)
     {
-        if (e.Data.GetComponent<MetaInfo>().ObjectTag == ObjectTag.Actor)
+        if (e.ObjectTag == ObjectTag.Actor)
         {
             e.Data.AddComponent<Momentum>();
         }
