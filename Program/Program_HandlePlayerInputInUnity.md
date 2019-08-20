@@ -115,8 +115,8 @@ Instead of putting all keyboard inputs into `MovementInput`, we create multiple 
                 if (command != CommandTag.INVALID)
                 {
                     // Publish an event that contains the valid command.
+                    break;
                 }
-                break;
             }
         }
     }
