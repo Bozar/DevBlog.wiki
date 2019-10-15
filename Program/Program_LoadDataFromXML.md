@@ -69,7 +69,7 @@ In order to solve these problems, we need to design specific interfaces for each
             ActorDataTag actorData);
     }
 
-[ActorData](https://github.com/Bozar/AxeMan/blob/master/Assets/Scripts/ActorData.cs) and [SettingData](https://github.com/Bozar/AxeMan/blob/master/Assets/Scripts/SettingData.cs) implement interfaces mentioned above. They all have a private method which looks like `bool TryGetData(DataTag dataTag,out XElement xElement)`. Let's take a close look at SettingData.
+[ActorData](https://github.com/Bozar/AxeMan/blob/master/Assets/Scripts/ActorData.cs) and [SettingData](https://github.com/Bozar/AxeMan/blob/master/Assets/Scripts/SettingData.cs) implement interfaces mentioned above. They all have a private method which looks like `bool TryGetData(DataTag dataTag, out XElement xElement)`. Let's take a close look at `SettingData`.
 
     public class SettingData : ISettingData
     {
