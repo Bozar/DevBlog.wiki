@@ -39,12 +39,12 @@ Be careful when implementing `GotoNext()` and `Remove()` because we might get a 
             {
                 pointer = 0;
             }
-            return Current;
+            return schedule[pointer];
         }
  
         public void Remove(GameObject actor)
         {
-            GameObject pointedActor = Current;
+            GameObject pointedActor = schedule[pointer];
             if (actor == pointedActor)
             {
                 pointedActor = GotoNext();
