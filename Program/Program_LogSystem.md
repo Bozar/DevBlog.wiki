@@ -149,8 +149,8 @@ contains text such as `%ACTOR% hits you.`.
         string actor = "%ACTOR%";
         string text = GetDataFromXML(logMessage);
 
-        message = TryReplacePlaceholder(text, actor, logMessage.ActorTag);
-        return message;
+        text = TryReplacePlaceholder(text, actor, logMessage.ActorTag);
+        return text;
     }
 
     private string TryReplacePlaceholder(string source, string placeholder,
