@@ -2,135 +2,183 @@
 
 < **[Back to Programming](../wiki/Program_Home)** >
 
-Work in progress.
+I have written an article about input system before: [How To Handle Player Input
+In Unity](../wiki/Program_HandlePlayerInputInUnity). Here is a revised input
+system which works together with [game mode system](../wiki/Program_GameMode).
+The scripts are available here:
 
-## Introduction
+* [InputManager](https://github.com/Bozar/AxeMan/blob/master/Assets/Scripts/InputManager.cs)
+* [MovementInput](https://github.com/Bozar/AxeMan/blob/master/Assets/Scripts/MovementInput.cs)
+* [PCInputManager](https://github.com/Bozar/AxeMan/blob/master/Assets/Scripts/PCInputManager.cs)
 
-This article explains my approach to listen keyboard input in Unity. You might be interested in these code:
+An input system listens player's input, converts the input to a user defined
+command, and then notify other game components about the command. The command in
+our case is an `enum` type data tag, which might be `CommandTag.Confirm`,
+`CommandTag.Left` or `CommandTag.SkillQ`. Let's have a look at the output part
+first.
 
-*   [InputManager](https://github.com/Bozar/AxeMan/blob/master/Assets/Scripts/InputManager.cs)
-*   [MovementInput](https://github.com/Bozar/AxeMan/blob/master/Assets/Scripts/MovementInput.cs)
-*   [PCInputManager](https://github.com/Bozar/AxeMan/blob/master/Assets/Scripts/PCInputManager.cs)
-*   [PCInputSwitcher](https://github.com/Bozar/AxeMan/blob/master/Assets/Scripts/PCInputSwitcher.cs)
+In order to broadcast the command, we need to publish an event,
+`PlayerInputting`. The event argument, `PlayerInputEventArgs`, is defined as
+follows:
 
-Here is the framework of the input system:
+    public class PlayerInputEventArgs : EventArgs
+    {
+        public CommandTag Command { get; }
+        public GameModeTag GameMode { get; }
+    }
 
-![IMAGE: Input system framework](../wiki/Image/Program_HandlePlayerInputInUnity/InputSystem.png)
-
-## It Just Works
-
-For a really simple game, the input system might look like this:
+We could implement `InputManager.Update()` to publish `PlayerInputting` event
+repeatedly:
 
     private void Update()
     {
-        PlayerInput();
-    }
- 
-    private void PlayerInput()
-    {
-        if (Input.GetKeyDown(KeyCode.A))
+        CommandTag command = ConvertInput();
+        var ea = new PlayerInputEventArgs(
+            GameModeManager.CurrentGameMode, command);
+
+        if (command != CommandTag.INVALID)
         {
-            Attack();
-        }
-        else if (Input.GetKeyDown(KeyCode.LeftArrow))
-        {
-            MoveLeft();
+            OnPlayerInputting(ea);
         }
     }
 
-There are two potential problems. First, the conditional statement grows as the game requires more and more inputs, to an extent that it takes three and a half day to reach the closing bracket. Second, when game rule becomes complicated, more things happen before and after a single `Attack()`. Obviously it is a bad idea to put keyboard input and game logic into one place.
+Refer to [How To Add A GameModeManager To Your Game](../wiki/Program_GameMode)
+to learn more about game mode system.
 
-    if (Input.GetKeyDown(KeyCode.A))
-    {
-        if (TargetIsInSight())
-        {
-            Attack();
-            EndTurn();
-        }
-        else
-        {
-            PrintErrorMessage();
-        }
-    }
+Now there are three remaining questions. Firstly, how to implement
+`InputManager.ConvertInput()`? Secondly, two keys might be converted to the same
+command. For example, both `Left arrow key` and `h` refer to `CommandTag.Left`.
+How shall we handle this situation? Lastly, suppose both `NormalMode` and
+`InventoryMode` should respond to `CommandTag.Left`. But only `InventoryMode`
+can react to `Enter`. How to solve this problem?
 
-## Decouple Input & Executing Command
+Our input conversion system is composed of two parts: input converter and
+mode-based input manager.
 
-In our previous example, two things happen in a row:
-
-    Listen input --> Execute command
-
-Why not add more parts and cut the chain into three segments?
-
-    [Listen input --> Convert to command] --> [Broadcast command] --> [Execute command]
-
-The first segment requires at least one converter:
+Converters are named as `XInput` and implement `IConvertInput`:
 
     public interface IConvertInput
     {
         CommandTag ConvertInput();
     }
- 
+
+A converter translates some of player's inputs into a group of related commands.
+Let's take `MovementInput` as an example:
+
     public class MovementInput : IConvertInput
     {
         public CommandTag ConvertInput()
         {
-            if (Input.GetKeyDown(KeyCode.LeftArrow))
+            bool left = Input.GetKeyDown(KeyCode.H)
+                || Input.GetKeyDown(KeyCode.LeftArrow);
+            bool right = Input.GetKeyDown(KeyCode.L)
+               || Input.GetKeyDown(KeyCode.RightArrow);
+
+            if (left)
             {
                 return CommandTag.Left;
+            }
+            else if (right)
+            {
+                return CommandTag.Right;
             }
             return CommandTag.INVALID;
         }
     }
 
-`PCInputManager` boradcasts the command to subscribers.
+In the code above, we bind both `Left arrow key` and `h` to `CommandTag.Left`.
+`CommandTag.INVALID` is the default output of an input converter.
 
-    public class PCInputManager
+Mode-based input managers are named as `XInputManager`. They implement
+`IInputManager` and group converters in a specific order.
+
+    public interface IInputManager
     {
-        private CommandTag command;
- 
-        private void Update()
+        IConvertInput[] GetInputComponent();
+    }
+
+    public class PCInputManager : IInputManager
+    {
+        private IConvertInput[] inputComponents;
+
+        public IConvertInput[] GetInputComponent()
         {
-            command = MovementInput.ConvertInput();
+            return inputComponents;
+        }
+
+        private void Start()
+        {
+            inputComponents = new IConvertInput[]
+            {
+                GetComponent<MovementInput>(),
+                GetComponent<LogInput>(),
+                GetComponent<SkillInput>(),
+                GetComponent<ExamineInput>(),
+                GetComponent<WizardInput>(),
+            };
+        }
+    }
+
+Now it is time to implement `InputManager.ConvertInput()`.
+
+    public CommandTag ConvertInput(IConvertInput[] input)
+    {
+        CommandTag command;
+        foreach (IConvertInput i in input)
+        {
+            command = i.ConvertInput();
             if (command != CommandTag.INVALID)
             {
-                // Publish an event that contains the valid command.
+                return command;
             }
         }
+        return CommandTag.INVALID;
     }
 
-The third part, executing command, is irrelevant to our topic. As you can see, our second problem, separating game logic from keyboard input, is solved.
+Suppose `PCInputManager` is available throughout the whole game, we could
+rewrite `InputManager.Update()` as follows.
 
-## Multiple Input Converters
-
-Instead of putting all keyboard inputs into `MovementInput`, we create multiple converters. Each of them implements `IConvertInput` and focuses on a specific group of inputs. For example, `MovementInput`, `SkillInput` and `InventoryInput`. We also need to tweak the code inside `PCInputManager`.
-
-    public class PCInputManager
+    private void Update()
     {
-        private IConvertInput[] inputs = new IConvertInput[] { MovementInput, SkillInput };
-        private CommandTag command;
- 
-        private void Update()
+        CommandTag command = ConvertInput(PCInputManager.GetInputComponent());
+        var ea = new PlayerInputEventArgs(
+            GameModeManager.CurrentGameMode, command);
+
+        if (command != CommandTag.INVALID)
         {
-            foreach (IConvertInput i in inputs)
-            {
-                command = MovementInput.ConvertInput();
-                if (command != CommandTag.INVALID)
-                {
-                    // Publish an event that contains the valid command.
-                    break;
-                }
-            }
+            OnPlayerInputting(ea);
         }
     }
 
-## Input Switcher
+However, the real case is that `PCInputManager` is available in `NormalMode` and
+in `AimMode`, we would like to enable `AimMarkerInputManager`. So `InputManager`
+contains `private Dictionary<GameModeTag, IInputManager> modeInputDict` which
+links game modes to input managers. Here is the final version of
+`InputManager.Update()`.
 
-There is one remaining problem. The same key bechaves differently in various game modes. The `LeftArrow` key, for example, moves PC one step left in normal game mode. When player opens inventory, the same key should move the cursor, instead of PC, left. To solve this problem, we create one game object for each game mode: `PC` for normal mode, `AimMarker` for aim mode, etc. Every game object has an input manager, but they share the same set of input converters. However, since every input manager has an `Update()` method, how to disable `PCInputManager.Update()` in aim mode? We use another class, `XInputSwitcher`, that subscribes certain events and switch on or off managers.
-
-    private void PCInputSwitcher_EnteringAimMode(object sender, EventArgs e)
+    private void Update()
     {
-        PCInputManager.enabled = false;
+        if (!modeInputDict.TryGetValue(
+            GameModeManager.CurrentGameMode, out IInputManager manager))
+        {
+            return;
+        }
+
+        CommandTag command = ConvertInput(manager.GetInputComponent());
+        var ea = new PlayerInputEventArgs(
+            GameModeManager.CurrentGameMode, command);
+
+        if (command != CommandTag.INVALID)
+        {
+            OnPlayerInputting(ea);
+        }
     }
+
+You may have already figured out that our third problem has been solved. Let's
+explain the solution in more detail. By adding `MovementInput` to
+`NormalModeInputManager` and `InventoryModeInputManager`, both of them responds
+to moving commands. If we do not add `ConfirmInput` to `NormalModeInputManager`,
+we can guarantee that pressing `Enter` will have no effect in `NormalMode`.
 
 < **[Back to Programming](../wiki/Program_Home)** >
 
