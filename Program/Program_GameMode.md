@@ -9,7 +9,7 @@ pressing Down arrow key will highlight the next item in the list. While in
 pressing Down arrow key will move PC around. So a `GameModeManager` can help us
 to switch between different UI and inputting components at ease.
 
-The script is available here:
+The scripts are available here:
 
 * [GameModeManager.cs](https://github.com/Bozar/AxeMan/blob/master/Assets/Scripts/GameModeManager.cs)
 * [Canvas_Message.cs](https://github.com/Bozar/AxeMan/blob/master/Assets/Scripts/Canvas_Message.cs)
@@ -49,7 +49,7 @@ We shall implement `IGameModeManager.SwitchGameMode()` like this.
         CurrentGameMode = e.EnterMode;
     }
 
-Firs publish two events, `SwitchingGameMode` and `SwitchedGameMode`. Then update
+First publish two events, `SwitchingGameMode` and `SwitchedGameMode`. Then update
 `CurrentGameMode` accordingly. A UI or input component may either suscribe the
 events or react to `CurrentGameMode` directly. We will talk about input system
 in another article: [Redesign Input System In
