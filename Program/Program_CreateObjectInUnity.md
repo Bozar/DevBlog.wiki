@@ -14,11 +14,11 @@ If we encapsule this line into a method, `Create()`, it accepts a string as inpu
 
 You can find the actual code here:
 
-*   [CreateObject](https://github.com/Bozar/AxeMan/blob/master/Assets/Scripts/CreateObject.cs)
-*   [Blueprint](https://github.com/Bozar/AxeMan/blob/master/Assets/Scripts/Blueprint.cs)
-*   [ObjectPool](https://github.com/Bozar/AxeMan/blob/master/Assets/Scripts/ObjectPool.cs)
-*   [ActorComponent](https://github.com/Bozar/AxeMan/blob/master/Assets/Scripts/ActorComponent.cs)
-*   [BlueprintActor](https://github.com/Bozar/AxeMan/blob/master/Assets/Scripts/BlueprintActor.cs)
+* [CreateObject](https://github.com/Bozar/AxeMan/blob/master/Assets/Scripts/CreateObject.cs)
+* [Blueprint](https://github.com/Bozar/AxeMan/blob/master/Assets/Scripts/Blueprint.cs)
+* [ObjectPool](https://github.com/Bozar/AxeMan/blob/master/Assets/Scripts/ObjectPool.cs)
+* [ActorComponent](https://github.com/Bozar/AxeMan/blob/master/Assets/Scripts/ActorComponent.cs)
+* [BlueprintActor](https://github.com/Bozar/AxeMan/blob/master/Assets/Scripts/BlueprintActor.cs)
 
 ## Object Tag & Position
 
@@ -29,7 +29,7 @@ We can create an enumeration, `ObjectTag`, and use it as input.
         string prefab = objectTag.ToString();
         GameObject go = Instantiate(Resources.Load(prefab) as GameObject);
         go.transform.position = position;
- 
+
         return go;
     }
 
@@ -77,10 +77,10 @@ However, as you can imagine, the code will grow in size rather rapidly. So a bet
         go.transform.position = proto.Position;
         // Add components.
         OnAddingComponent(new AddingComponentEventArgs(proto.ObjectTag, go));
- 
+
         return go;
     }
- 
+
     public class AddingComponentEventArgs : EventArgs
     {
         public AddingComponentEventArgs(ObjectTag objectTag, GameObject data)
@@ -130,7 +130,7 @@ Similar to `AddingComponent`, we publish another event, `DrawingBlueprint` to ge
         OnDrawingBlueprint(ea);
         return ea.Data;
     }
- 
+
     public class DrawingBlueprintEventArgs : EventArgs
     {
         public DrawingBlueprintEventArgs(ObjectTag objectTag)
@@ -159,7 +159,7 @@ By tweaking the creation code a little, we can try to fetch an object from pool.
         }
         // Set position.
         go.transform.position = proto.Position;
- 
+
         return go;
     }
 
@@ -172,4 +172,3 @@ The interface `IObjectPool` is defined like this:
     }
 
 < **[Back to Programming](../wiki/Program_Home)** >
-

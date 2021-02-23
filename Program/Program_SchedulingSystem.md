@@ -4,15 +4,15 @@
 
 Scheduling system is one of the key components of a turn-based game. We need a data container which stores game objects in a given order and allows us to do four things:
 
-*   Add a game object to the container.
-*   Remove a game object from the container.
-*   Get the current pointed game object.
-*   Move the pointer to the following game object.
+* Add a game object to the container.
+* Remove a game object from the container.
+* Get the current pointed game object.
+* Move the pointer to the following game object.
 
 And there are two actions that are closely related to the data container:
 
-*   Let other game components move the pointer when necessary.
-*   Notify other parts of the game system when the pointer is moved.
+* Let other game components move the pointer when necessary.
+* Notify other parts of the game system when the pointer is moved.
 
 First let's take a look at the data container. [Schedule](https://github.com/Bozar/AxeMan/blob/master/Assets/Scripts/Schedule.cs) implements `ISchedule` and stores game objects in a private `List<GameObject>`.
 
@@ -30,7 +30,7 @@ Be careful when implementing `GotoNext()` and `Remove()` because we might get a 
     {
         private int pointer = 0;
         private List<GameObject> schedule = new List<GameObject>();
- 
+
         public GameObject GotoNext()
         {
             pointer++;
@@ -41,7 +41,7 @@ Be careful when implementing `GotoNext()` and `Remove()` because we might get a 
             }
             return schedule[pointer];
         }
- 
+
         public void Remove(GameObject actor)
         {
             GameObject pointedActor = schedule[pointer];
@@ -71,7 +71,7 @@ Inside `TurnManager`, which implements `ITurnManager`, `StartTurn()` and `EndTur
         EndTurn();
         Schedule.GotoNext();
         StartTurn();
- 
+
         return Schedule.Current;
     }
 
@@ -90,4 +90,3 @@ Inside `TurnManager`, which implements `ITurnManager`, `StartTurn()` and `EndTur
 We call `TurnManager.StartTurn()` once to start the game. After that, actors should take action in turn if `TurnManager_CheckingSchedule()` is set properly.
 
 < **[Back to Programming](../wiki/Program_Home)** >
-

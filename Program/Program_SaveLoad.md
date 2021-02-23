@@ -6,19 +6,19 @@
 
 In order to save and load the game, we need to build a pipeline between data source and game objects. Generally speaking, the pipeline is composed of three parts:
 
-*   [ Data source ] <--> [ Data hub ] <--> [ Game object ]
+* [ Data source ] <--> [ Data hub ] <--> [ Game object ]
 
 Game data is usually stored in an external file. But we can retrieve data from various sources. It might be a binary or XML file, an internal dictionary, or a random number which is generated on the fly.
 
 The data hub does two things:
 
-*   Read data from or write data to the source.
-*   Collect data from or send data to the object.
+* Read data from or write data to the source.
+* Collect data from or send data to the object.
 
 Now let's dive a little deeper into the code. In [Fungus Cave](https://github.com/Bozar/FungusCave), XML and binary data goes through two slightly different pipelines:
 
-*   [ XML file <--> `SaveLoadFile` ] <--> [ XData ] <--> [ GameObjectX ]
-*   [ Binary file <--> `SaveLoadFile` ] <--> [ `SaveLoadGame` ] <--> [ GameObjectY ]
+* [ XML file <--> `SaveLoadFile` ] <--> [ XData ] <--> [ GameObjectX ]
+* [ Binary file <--> `SaveLoadFile` ] <--> [ `SaveLoadGame` ] <--> [ GameObjectY ]
 
 First let's talk about saving and loading XML files.
 
@@ -26,7 +26,7 @@ First let's talk about saving and loading XML files.
 
 As mentioned above, a XML file goes through this pipeline.
 
-*   [ XML file <--> `SaveLoadFile` ] <--> [ XData ] <--> [ GameObjectX ]
+* [ XML file <--> `SaveLoadFile` ] <--> [ XData ] <--> [ GameObjectX ]
 
 [SaveLoadFile](https://github.com/Bozar/FungusCave/blob/master/Assets/Scripts/SaveLoadFile.cs) has two public methods to handle XML files:
 
@@ -71,15 +71,15 @@ So in this case `t` refers to `ActorTag` and `u` refers to `HP` or `Name`.
 
 The three segements, file, data hub and game object are independent of each other. We always need the game object, `Person`, but we can set `MaxHP` in different ways:
 
-*   Set it directly: MaxHP = 10.
-*   Use `XData` to read an XML file.
-*   Use `XData` to get the value from an internal dictionary.
+* Set it directly: MaxHP = 10.
+* Use `XData` to read an XML file.
+* Use `XData` to get the value from an internal dictionary.
 
 ## Binary File
 
 As mentioned above, a binary file goes through this pipeline.
 
-*   [ Binary file <--> `SaveLoadFile` ] <--> [ `SaveLoadGame` ] <--> [ GameObjectY ]
+* [ Binary file <--> `SaveLoadFile` ] <--> [ `SaveLoadGame` ] <--> [ GameObjectY ]
 
 [SaveLoadFile](https://github.com/Bozar/FungusCave/blob/master/Assets/Scripts/SaveLoadFile.cs) has two public methods to handle binary files:
 
@@ -106,8 +106,8 @@ We do not need to serialize a complete `Person` object, because his `MaxHP`, `Na
 
 [SaveLoadGame](https://github.com/Bozar/FungusCave/blob/master/Assets/Scripts/SaveLoadGame.cs) is `XData`'s counterpart:
 
-*   It collects data from objects all over the game and then calls `SaveLoadFile.SaveBinary()`.
-*   It calls `SaveLoadFile.LoadBinary()` and then sends the data to objects.
+* It collects data from objects all over the game and then calls `SaveLoadFile.SaveBinary()`.
+* It calls `SaveLoadFile.LoadBinary()` and then sends the data to objects.
 
 But how does the collecting and sending work? Inside `SaveLoadGame`, there are two events:
 
@@ -124,7 +124,7 @@ The event args are defined like this:
             GameData = gameData;
         }
     }
- 
+
     public class SaveEventArgs : EventArgs
     {
         public Stack<IDataTemplate> GameData;
@@ -150,7 +150,7 @@ Let's take `Person` for an example.
     {
         SaveBinary(e.GameData);
     }
- 
+
     // Implement ISaveLoadBinary.SaveBinary().
     public void SaveBinary(Stack<IDataTemplate> data)
     {
@@ -169,7 +169,7 @@ When loading the game, we need to find out this object's data based on `DTTag`.
     {
         LoadBinary(e.GameData);
     }
- 
+
     // Implement ISaveLoadBinary.LoadBinary().
     public void LoadBinary(IDataTemplate[] data)
     {
@@ -187,4 +187,3 @@ When loading the game, we need to find out this object's data based on `DTTag`.
 There is one last thing worth mentioning. An object's loaded data might be overwritten by Unity's `Start()` method. Refer to [this article](../wiki/Program_UnityUpdateStart) for more information.
 
 < **[Back to Programming](../wiki/Program_Home)** >
-

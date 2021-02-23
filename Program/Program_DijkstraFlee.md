@@ -25,4 +25,3 @@ You might be wondering, why times `-1.2` in Step II? It seems like a magic numbe
 One last thing: Does dungeon shape matter? You can try it yourself in a square dungeon room (D2), and you will find that in this case, distance map IV-A and IV-B is the same.
 
 < **[Back to Programming](../wiki/Program_Home)** >
-

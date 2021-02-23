@@ -181,4 +181,3 @@ to moving commands. If we do not add `ConfirmInput` to `NormalModeInputManager`,
 we can guarantee that pressing `Enter` will have no effect in `NormalMode`.
 
 < **[Back to Programming](../wiki/Program_Home)** >
-

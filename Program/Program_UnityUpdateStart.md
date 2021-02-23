@@ -8,12 +8,12 @@ This is a reminder of two problems I have encountered when using Unity's `Update
 
 Once I put 20 NPCs into the dungeon, the game was slightly laggy. When the amount raised to 50, it became almost unplayable. I spent a week tinkering with every part which I thought might be the cause. Here is the situation:
 
-*   `SchedulingSystem` is a class. NPCs are stored in its private field: `List<Gameobject> schedule`. It also has a public method: `NextActor()`.
-*   Every NPC has an `NPCAction` component, in which there is an `Update()` method.
-*   `SchedulingSystem.NextActor()` does three things:
-    +   Disable current actor's `NPCAction` component.
-    +   Move the 'pointer' to the next actor in the `SchedulingSystem.schedule`.
-    +   Enable next actor's `NPCAction` component.
+* `SchedulingSystem` is a class. NPCs are stored in its private field: `List<Gameobject> schedule`. It also has a public method: `NextActor()`.
+* Every NPC has an `NPCAction` component, in which there is an `Update()` method.
+* `SchedulingSystem.NextActor()` does three things:
+    + Disable current actor's `NPCAction` component.
+    + Move the 'pointer' to the next actor in the `SchedulingSystem.schedule`.
+    + Enable next actor's `NPCAction` component.
 
 For every game turn, 50 `Update()` methods are called. I don't know the technical details, but it seems that an `Update()` takes much time to execute. The solution is simple: call `Update()` only when necessary.
 
@@ -60,13 +60,13 @@ And tweak `Load()` and `Start()`:
     // Suppose this is the HP component.
     public int HP { get; private set; }
     public bool LoadedActorData { get; private set; }
- 
+
     Load(ActorData data)
     {
         HP = data.HP;
         LoadedActorData = true;
     }
- 
+
     Start()
     {
         if (!LoadedActorData)
@@ -74,4 +74,3 @@ And tweak `Load()` and `Start()`:
     }
 
 < **[Back to Programming](../wiki/Program_Home)** >
-

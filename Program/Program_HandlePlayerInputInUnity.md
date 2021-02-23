@@ -6,10 +6,10 @@
 
 This article explains my approach to listen keyboard input in Unity. You might be interested in these code:
 
-*   [InputManager](https://github.com/Bozar/AxeMan/blob/master/Assets/Scripts/InputManager.cs)
-*   [MovementInput](https://github.com/Bozar/AxeMan/blob/master/Assets/Scripts/MovementInput.cs)
-*   [PCInputManager](https://github.com/Bozar/AxeMan/blob/master/Assets/Scripts/PCInputManager.cs)
-*   [PCInputSwitcher](https://github.com/Bozar/AxeMan/blob/master/Assets/Scripts/PCInputSwitcher.cs)
+* [InputManager](https://github.com/Bozar/AxeMan/blob/master/Assets/Scripts/InputManager.cs)
+* [MovementInput](https://github.com/Bozar/AxeMan/blob/master/Assets/Scripts/MovementInput.cs)
+* [PCInputManager](https://github.com/Bozar/AxeMan/blob/master/Assets/Scripts/PCInputManager.cs)
+* [PCInputSwitcher](https://github.com/Bozar/AxeMan/blob/master/Assets/Scripts/PCInputSwitcher.cs)
 
 Here is the framework of the input system:
 
@@ -23,7 +23,7 @@ For a really simple game, the input system might look like this:
     {
         PlayerInput();
     }
- 
+
     private void PlayerInput()
     {
         if (Input.GetKeyDown(KeyCode.A))
@@ -67,7 +67,7 @@ The first segment requires at least one converter:
     {
         CommandTag ConvertInput();
     }
- 
+
     public class MovementInput : IConvertInput
     {
         public CommandTag ConvertInput()
@@ -85,7 +85,7 @@ The first segment requires at least one converter:
     public class PCInputManager
     {
         private CommandTag command;
- 
+
         private void Update()
         {
             command = MovementInput.ConvertInput();
@@ -106,7 +106,7 @@ Instead of putting all keyboard inputs into `MovementInput`, we create multiple 
     {
         private IConvertInput[] inputs = new IConvertInput[] { MovementInput, SkillInput };
         private CommandTag command;
- 
+
         private void Update()
         {
             foreach (IConvertInput i in inputs)
@@ -131,4 +131,3 @@ There is one remaining problem. The same key bechaves differently in various gam
     }
 
 < **[Back to Programming](../wiki/Program_Home)** >
-

@@ -6,15 +6,15 @@
 
 This article introduces two ways to search game objects in Unity based on custom criteria:
 
-*   Iterate elements in a collection and find the one we want.
-*   Publish a searching event and the matched subscriber will push itself into a collection.
+* Iterate elements in a collection and find the one we want.
+* Publish a searching event and the matched subscriber will push itself into a collection.
 
 You might be interested in these scripts:
 
-*   [SearchObject](https://github.com/Bozar/AxeMan/blob/master/Assets/Scripts/SearchObject.cs)
-*   [SubscribeSearch](https://github.com/Bozar/AxeMan/blob/master/Assets/Scripts/SubscribeSearch.cs)
-*   [SearchUI](https://github.com/Bozar/AxeMan/blob/master/Assets/Scripts/SearchUI.cs)
-*   [SubscribeSearchUI](https://github.com/Bozar/AxeMan/blob/master/Assets/Scripts/SubscribeSearchUI.cs)
+* [SearchObject](https://github.com/Bozar/AxeMan/blob/master/Assets/Scripts/SearchObject.cs)
+* [SubscribeSearch](https://github.com/Bozar/AxeMan/blob/master/Assets/Scripts/SubscribeSearch.cs)
+* [SearchUI](https://github.com/Bozar/AxeMan/blob/master/Assets/Scripts/SearchUI.cs)
+* [SubscribeSearchUI](https://github.com/Bozar/AxeMan/blob/master/Assets/Scripts/SubscribeSearchUI.cs)
 
 The diagram below shows the main components of the search system.
 
@@ -40,8 +40,8 @@ How to search dungeon objects? First let's summon a powerful spell called wishfu
 
 Now we have two hunting dogs. How do we teach these good boys to hunt rabbits? If the rabbits are restricted in a wood, we can search the wood inch by inch. In programming language, that means iterate elements in a collection and find out those we want. This leads to two questions:
 
-*   How to create such a collection?
-*   How to tell whether an object matches our requirement?
+* How to create such a collection?
+* How to tell whether an object matches our requirement?
 
 Since we want to find an object based on two integers, how about using a 2D array as the collection? After creating a new object, we add it to `GameObject[,] dungeonBoard`. Then we can either iterate every element in the array or get an element by calling `dungeonBoard[x, y]`.
 
@@ -106,4 +106,3 @@ Both `CanvasTag` and `UITag` are of enum types. When publishing a searching even
 When a new object is created, we either put it into a collection, or let it subscribe events. When we want to find an object, we iterate the collection or publish a searching event. The event pattern might be a better approach because it does not require us to manage a central data hub. Finally, in order to identify an object, we need to mark it with some data tags.
 
 < **[Back to Programming](../wiki/Program_Home)** >
-

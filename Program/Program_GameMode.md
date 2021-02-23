@@ -71,4 +71,3 @@ only show its content, lines of recent combat logs, when in `NormalMode`.
     }
 
 < **[Back to Programming](../wiki/Program_Home)** >
-

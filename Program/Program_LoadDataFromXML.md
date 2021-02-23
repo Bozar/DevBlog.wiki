@@ -15,7 +15,7 @@ The first component, [SaveLoadXML](https://github.com/Bozar/AxeMan/blob/master/A
     {
         XElement Load(string file, string directory);
     }
- 
+
     public class SaveLoadXML : ISaveLoadXML
     {
         public XElement Load(string file, string directory)
@@ -43,7 +43,7 @@ However, there are multiple data tags in the real game. For example, `ActorDataT
     <Setting>
         <WizardMode>true</WizardMode>
     </Setting>
- 
+
     <ActorData>
         <Dummy>
             <Name>Dummy</Name>
@@ -61,7 +61,7 @@ In order to solve these problems, we need to design specific interfaces for each
         bool GetBoolData(SettingDataTag settingData);
         string GetStringData(SettingDataTag settingData);
     }
- 
+
     public interface IActorData
     {
         int GetIntData(MainTag mainTag, SubTag subTag, ActorDataTag actorData);
@@ -82,17 +82,17 @@ In order to solve these problems, we need to design specific interfaces for each
             // We can return a default value instead of throwing an exception.
             throw new Exception("Setting not found.");
         }
- 
+
         // Every `XData` class has a `TryGetData()` with different arguments.
         private bool TryGetData(SettingDataTag settingData, out XElement data)
         {
             // Load a specific XML file.
             XElement xmlFile = SaveLoadXML.Load("setting.xml", "Data");
- 
+
             // How to retrieve data from XElement
             // is based on the structure of the XML file.
             data = xmlFile.Element(settingData.ToString());
- 
+
             return data != null;
         }
     }
@@ -100,4 +100,3 @@ In order to solve these problems, we need to design specific interfaces for each
 From an outsider's view, we call `SettingData.GetBoolData()` or `ActorData.GetStringData()`, which accepts certain data tags, to get the data we want, and we know nothing about the class `SaveLoadXML`.
 
 < **[Back to Programming](../wiki/Program_Home)** >
-

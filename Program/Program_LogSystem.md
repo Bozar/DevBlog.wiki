@@ -169,4 +169,3 @@ contains text such as `%ACTOR% hits you.`.
     }
 
 < **[Back to Programming](../wiki/Program_Home)** >
-
