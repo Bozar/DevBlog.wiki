@@ -4,7 +4,7 @@
 
 Recursive shadow casting field of view algorithm is explained in detail in this [RogueBasin article](http://www.roguebasin.com/index.php?title=FOV_using_recursive_shadowcasting). It is available in [libtcod](https://libtcod.github.io/docs/html2/fov_compute.html) and [rot.js](http://ondras.github.io/rot.js/manual/#fov). In order to use it in my own project [One More Level](https://github.com/Bozar/OneMoreLevel), I implement the algorithm with Godot script, see [ShadowCastFOV.gd](https://github.com/Bozar/OneMoreLevel/blob/master/library/ShadowCastFOV.gd). In the latest version ([0.3.0](https://github.com/Bozar/OneMoreLevel/releases/tag/0.3.0)), there are five dungeons that use shadow casting fov: Balloon, Desert, Frog, Knight and Mirror. Below is a screenshot.
 
-[!IMG: Shadow casting FOV in Desert](wiki/Image/Program_ShadowCastFOV/FOVinDesert.gif)
+[!IMG: Shadow casting FOV in Desert](../wiki/Image/Program_ShadowCastFOV/FOVinDesert.gif)
 
 If you want to use `ShadowCastFOV.gd` in your own Godot project, first you need to set dungeon width and height in the script:
 
@@ -62,7 +62,7 @@ If we convert `x_1` and `y_1` to `x_2` and `y_2` somewhere in `_set_octant()`, t
 
 Next let's consider Step 2. Which region to render first? Any region will suffice, but it would be better if both `x` and `y` are positive and the slope does not grow to infinity. If we define right and down as positive directions for `x` and `y` axis, both coordinates are positive in region 0 and 1. If we define the slope as `(y_2 - y_1) / (x_2 - x_1)`, it grows to infinite in region 1. This leaves region 0 as our only candidate.
 
-Every grid in the dungeon should have a Boolean value to tell whether it is in PC's sight. Suppose `_dungeon` is a private varialbe that functions like a 2D array, we can implement `is_in_sight()` like this:
+Every grid in the dungeon should have a Boolean value to tell whether it is in PC's sight. Suppose `_dungeon` is a private variable that functions like a 2D array, we can implement `is_in_sight()` like this:
 
     func is_in_sight(x: int, y: int) -> bool:
         return _dungeon[x][y]
