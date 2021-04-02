@@ -2,9 +2,9 @@
 
 < **[Back to Programming](../wiki/Program_Home)** >
 
-Recursive shadow casting field of view algorithm is explained in detail in this [RogueBasin article](http://www.roguebasin.com/index.php?title=FOV_using_recursive_shadowcasting). It is available in [libtcod](https://libtcod.github.io/docs/html2/fov_compute.html) and [rot.js](http://ondras.github.io/rot.js/manual/#fov). In order to use it in my own project [One More Level](https://github.com/Bozar/OneMoreLevel), I implement the algorithm with Godot script, see [ShadowCastFOV.gd](https://github.com/Bozar/OneMoreLevel/blob/master/library/ShadowCastFOV.gd). In the latest version ([0.3.0](https://github.com/Bozar/OneMoreLevel/releases/tag/0.3.0)), there are five dungeons that use shadow casting fov: Balloon, Desert, Frog, Knight and Mirror. Below is a screenshot.
+Recursive shadow casting field of view algorithm is explained in detail in this [RogueBasin article](http://www.roguebasin.com/index.php?title=FOV_using_recursive_shadowcasting). It is available in [libtcod](https://libtcod.github.io/docs/html2/fov_compute.html) and [rot.js](http://ondras.github.io/rot.js/manual/#fov). In order to use it in my own project [One More Level](https://github.com/Bozar/OneMoreLevel), I implement the algorithm with Godot script language, see [ShadowCastFOV.gd](https://github.com/Bozar/OneMoreLevel/blob/master/library/ShadowCastFOV.gd). In the latest version ([0.3.0](https://github.com/Bozar/OneMoreLevel/releases/tag/0.3.0)), there are five dungeons that use shadow casting fov: Balloon, Desert, Frog, Knight and Mirror. Below is a screenshot.
 
-[!IMG: Shadow casting FOV in Desert](../wiki/Image/Program_ShadowCastFOV/FOVinDesert.gif)
+![IMG: Shadow casting FOV in Desert](../wiki/Image/Program_ShadowCastFOV/FOVinDesert.gif)
 
 If you want to use `ShadowCastFOV.gd` in your own Godot project, first you need to set dungeon width and height in the script:
 

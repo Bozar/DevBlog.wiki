@@ -2,9 +2,9 @@
 
 < **[Back to Programming](../wiki/Program_Home)** >
 
-Cross shaped field of view casts four rays in cardinal directions. All rays have a unified width, but the maximum range of each ray can be defined separately. It suits well if your dungeon is filled with narrow corridors and your field of view is asymmetric. I implement the algorithm with Godot script (see [CrossShapedFOV.gd](https://github.com/Bozar/OneMoreLevel/blob/master/library/CrossShapedFOV.gd)) in [One More Level](https://github.com/Bozar/OneMoreLevel). In the latest version ([0.3.0](https://github.com/Bozar/OneMoreLevel/releases/tag/0.3.0)), it is used in Railgun. Below is a screenshot.
+Cross shaped field of view casts four rays in cardinal directions. All rays have a unified width, but the maximum range of each ray can be defined separately. It suits well if your dungeon is filled with narrow corridors and your field of view is asymmetric. I implement the algorithm with Godot script language (see [CrossShapedFOV.gd](https://github.com/Bozar/OneMoreLevel/blob/master/library/CrossShapedFOV.gd)) in [One More Level](https://github.com/Bozar/OneMoreLevel). In the latest version ([0.3.0](https://github.com/Bozar/OneMoreLevel/releases/tag/0.3.0)), it is used in Railgun. Below is a screenshot.
 
-[!IMG: Crossed shaped FOV in Railgun](../wiki/Image/Program_CrossShapedFOV/FOVinRailgun.gif)
+![IMG: Crossed shaped FOV in Railgun](../wiki/Image/Program_CrossShapedFOV/FOVinRailgun.gif)
 
 If you want to use `CrossShapedFOV.gd` in your own Godot project, first you need to set dungeon width and height in the script:
 
@@ -130,6 +130,6 @@ In `set_rectangular_sight()`, we need to pass four sets of arguments to `_cast_r
             end_point = _cast_ray(center_x, center_y, i[0], i[1], i[2], ...)
             _update_min_max(end_point[0], end_point[1])
 
-Thus we have implement cross shaped field of view with Godot script language.
+Thus we have implement cross shaped field of view.
 
 < **[Back to Programming](../wiki/Program_Home)** >
