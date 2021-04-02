@@ -2,11 +2,11 @@
 
 ## Programming
 
+* [An Introduction to Cross Shaped FOV](../wiki/Program_CrossShapedFOV)
 * [How to Implement Recursive Shadow Casting FOV with Godot Script](../wiki/Program_ShadowCastFOV)
 * [Redesign Input System In Unity](../wiki/Program_InputWithGameMode)
 * [How To Add A GameModeManager To Your Game](../wiki/Program_GameMode)
 * [How To Build A Log System](../wiki/Program_LogSystem)
-* [A Turn-Based Scheduling System](../wiki/Program_SchedulingSystem)
 
 ## Design
 
